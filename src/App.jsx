@@ -40,6 +40,12 @@ const Icons = {
       path={<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />}
     />
   ),
+  Cloud: (p) => (
+    <Icon
+      {...p}
+      path={<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />}
+    />
+  ),
   Users: (p) => (
     <Icon
       {...p}
@@ -49,28 +55,6 @@ const Icons = {
           <circle cx="9" cy="7" r="4" />
           <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </>
-      }
-    />
-  ),
-  Lock: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </>
-      }
-    />
-  ),
-  Unlock: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 9.9-1" />
         </>
       }
     />
@@ -100,18 +84,6 @@ const Icons = {
   ),
   ChevronLeft: (p) => <Icon {...p} path={<polyline points="15 18 9 12 15 6" />} />,
   ChevronRight: (p) => <Icon {...p} path={<polyline points="9 18 15 12 9 6" />} />,
-  Plus: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="16" />
-          <line x1="8" y1="12" x2="16" y2="12" />
-        </>
-      }
-    />
-  ),
   BookOpen: (p) => (
     <Icon
       {...p}
@@ -123,53 +95,6 @@ const Icons = {
       }
     />
   ),
-  FileSpreadsheet: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="8" y1="13" x2="16" y2="13" />
-          <line x1="8" y1="17" x2="16" y2="17" />
-        </>
-      }
-    />
-  ),
-  Printer: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <polyline points="6 9 6 2 18 2 18 9" />
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-          <rect x="6" y="14" width="12" height="8" />
-        </>
-      }
-    />
-  ),
-  Mail: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-          <polyline points="22,6 12,13 2,6" />
-        </>
-      }
-    />
-  ),
-  Copy: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </>
-      }
-    />
-  ),
   X: (p) => (
     <Icon
       {...p}
@@ -177,40 +102,6 @@ const Icons = {
         <>
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
-        </>
-      }
-    />
-  ),
-  Trash: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <polyline points="3 6 5 6 21 6" />
-          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-        </>
-      }
-    />
-  ),
-  Ban: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <circle cx="12" cy="12" r="10" />
-          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-        </>
-      }
-    />
-  ),
-  BarChart: (p) => (
-    <Icon
-      {...p}
-      path={
-        <>
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
         </>
       }
     />
@@ -510,32 +401,26 @@ function daysBetween(startStr, endStr) {
 function evaluateCrewReadiness(member, latestAirfDate, quarterStartDate) {
   const reasons = [];
 
-  // 1. New Information (N.I.) Read Date must be >= latest AIRF issue date
   const niValid = Boolean(member.niReadDate && latestAirfDate && member.niReadDate >= latestAirfDate);
   if (!niValid) reasons.push('Unread New AIRF');
 
-  // 2. Quarterly Read Date: due within 14 days of Quarter Start (turns RED if >14 days or missing)
   const qtrDelta = member.qtrReadDate ? daysBetween(quarterStartDate, member.qtrReadDate) : null;
   const qtrValid = qtrDelta !== null && qtrDelta >= 0 && qtrDelta <= 14;
   if (!qtrValid) {
     reasons.push(qtrDelta !== null && qtrDelta > 14 ? 'QTR >14 Days Overdue' : 'QTR Unread');
   }
 
-  // 3. 7120 Physical Expiration
   const valid7120 = Boolean(member.exp7120 && member.exp7120 >= TODAY_DATE);
   if (!valid7120) reasons.push('7120 Expired');
 
-  // 4. 1st Semi Cert Due (N/A allowed)
   const validSemi =
     member.semiCertDue === 'N/A' ||
     Boolean(member.semiCertDue && member.semiCertDue >= TODAY_DATE);
   if (!validSemi) reasons.push('Semi Cert Overdue');
 
-  // 5. 2992 Expiration
   const valid2992 = Boolean(member.exp2992 && member.exp2992 >= TODAY_DATE);
   if (!valid2992) reasons.push('2992 Expired');
 
-  // 6. ALSE Expiration
   const validAlse = Boolean(member.expAlse && member.expAlse >= TODAY_DATE);
   if (!validAlse) reasons.push('ALSE Expired');
 
@@ -581,12 +466,15 @@ function getMonthGrid(year, monthIndex) {
 }
 
 // ============================================================================
-// MAIN APPLICATION COMPONENT
+// MAIN APPLICATION COMPONENT (WITH LIVE FIREBASE FIRESTORE SYNC)
 // ============================================================================
 export default function App() {
   const [roster, setRoster] = useState(INITIAL_ROSTER);
   const [activeUserName, setActiveUserName] = useState('Picirilli, I');
   const [activeTab, setActiveTab] = useState('calendar');
+
+  // Cloud Sync State
+  const [syncStatus, setSyncStatus] = useState('connecting'); // 'connecting' | 'synced' | 'offline'
 
   // AIRF & Quarterly Tracking
   const [airfFiles, setAirfFiles] = useState(INITIAL_AIRF_FILES);
@@ -628,8 +516,8 @@ export default function App() {
 
   // Output Calendar / Quarterly Approval Modal
   const [exportModalOpen, setExportModalOpen] = useState(false);
-  const [exportHorizon, setExportHorizon] = useState('1M'); // '1M' | '3M'
-  const [exportStartIdx, setExportStartIdx] = useState(2); // Index in ALLOWED_MONTHS
+  const [exportHorizon, setExportHorizon] = useState('1M');
+  const [exportStartIdx, setExportStartIdx] = useState(2);
   const [sigName, setSigName] = useState('');
   const [sigTitle, setSigTitle] = useState('Approving Authority / Flight Operations');
   const [sigDate, setSigDate] = useState(TODAY_DATE);
@@ -648,6 +536,61 @@ export default function App() {
   const notify = (msg, type = 'success') => {
     setToast({ msg, type });
     setTimeout(() => setToast(null), 4000);
+  };
+
+  // ==========================================================================
+  // REAL-TIME FIREBASE FIRESTORE LISTENER & CLOUD WRITER
+  // ==========================================================================
+  useEffect(() => {
+    const stateDocRef = doc(db, 'scheduler_state', 'live_v2');
+    const unsubscribe = onSnapshot(
+      stateDocRef,
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.roster) setRoster(data.roster);
+          if (data.airfFiles) setAirfFiles(data.airfFiles);
+          if (data.quarterLabel) setQuarterLabel(data.quarterLabel);
+          if (data.quarterStartDate) setQuarterStartDate(data.quarterStartDate);
+          if (data.periods) setPeriods(data.periods);
+          if (data.requests) setRequests(data.requests);
+          if (data.flexBids) setFlexBids(data.flexBids);
+        } else {
+          // First-time launch: seed Firestore with initial baseline state
+          setDoc(stateDocRef, {
+            roster: INITIAL_ROSTER,
+            airfFiles: INITIAL_AIRF_FILES,
+            quarterLabel: 'Q1 FY27',
+            quarterStartDate: '2026-10-01',
+            periods: INITIAL_PERIODS,
+            requests: INITIAL_REQUESTS,
+            flexBids: INITIAL_FLEX_BIDS,
+            updatedAt: new Date().toISOString(),
+          });
+        }
+        setSyncStatus('synced');
+      },
+      (err) => {
+        console.error('Firestore sync error:', err);
+        setSyncStatus('offline');
+      }
+    );
+    return () => unsubscribe();
+  }, []);
+
+  const syncToCloud = async (patch) => {
+    try {
+      await setDoc(
+        doc(db, 'scheduler_state', 'live_v2'),
+        { ...patch, updatedAt: new Date().toISOString() },
+        { merge: true }
+      );
+      setSyncStatus('synced');
+    } catch (err) {
+      console.error('Failed to sync update to Firestore:', err);
+      setSyncStatus('offline');
+      notify('Cloud sync failed — check Firebase config or Firestore rules.', 'error');
+    }
   };
 
   // Derived Readiness & Role Access
@@ -825,7 +768,7 @@ export default function App() {
   }, [exportHorizon, exportStartIdx, periods]);
 
   // ==========================================================================
-  // HANDLERS
+  // HANDLERS (ALL SYNCED TO FIRESTORE)
   // ==========================================================================
   const handleUserChange = (name) => {
     setActiveUserName(name);
@@ -846,15 +789,21 @@ export default function App() {
       notify('You can only log your own New Information Read Date.', 'error');
       return;
     }
-    setRoster((prev) =>
-      prev.map((m) => (m.id === memberId ? { ...m, niReadDate: dateVal } : m))
+    const nextRoster = roster.map((m) =>
+      m.id === memberId ? { ...m, niReadDate: dateVal } : m
     );
+    setRoster(nextRoster);
+    syncToCloud({ roster: nextRoster });
     notify(`Logged New Information Read Date (${dateVal}) for ${target.name}.`);
   };
 
   const handleCurrencyChange = (memberId, field, val) => {
     if (!canApprove) return;
-    setRoster((prev) => prev.map((m) => (m.id === memberId ? { ...m, [field]: val } : m)));
+    const nextRoster = roster.map((m) =>
+      m.id === memberId ? { ...m, [field]: val } : m
+    );
+    setRoster(nextRoster);
+    syncToCloud({ roster: nextRoster });
   };
 
   const handlePostAirf = (e) => {
@@ -867,7 +816,9 @@ export default function App() {
       summary: newAirfSummary.trim() || 'Review offline on accredited unit reading board.',
       dateIssued: newAirfDate,
     };
-    setAirfFiles((prev) => [item, ...prev]);
+    const nextAirfFiles = [item, ...airfFiles];
+    setAirfFiles(nextAirfFiles);
+    syncToCloud({ airfFiles: nextAirfFiles });
     setNewAirfCode(`AIRF 27-${airfFiles.length + 2}`);
     setNewAirfTitle('');
     setNewAirfSummary('');
@@ -894,7 +845,7 @@ export default function App() {
       notify('You already have a pending bid for this seat.', 'error');
       return;
     }
-    setRequests((prev) => [
+    const nextRequests = [
       {
         id: `req-${Date.now()}`,
         periodId: period.id,
@@ -903,14 +854,18 @@ export default function App() {
         notes: bidNotes.trim() || `Available for ${period.periodLabel}`,
         status: 'PENDING',
       },
-      ...prev,
-    ]);
+      ...requests,
+    ];
+    setRequests(nextRequests);
+    syncToCloud({ requests: nextRequests });
     setBidNotes('');
     notify(`Submitted bid for ${period.periodCode} (${bidSeat}). Period remains OPEN.`);
   };
 
   const handleWithdrawBid = (reqId) => {
-    setRequests((prev) => prev.filter((r) => r.id !== reqId));
+    const nextRequests = requests.filter((r) => r.id !== reqId);
+    setRequests(nextRequests);
+    syncToCloud({ requests: nextRequests });
     notify('Bid withdrawn.');
   };
 
@@ -924,22 +879,21 @@ export default function App() {
     const existing = flexBids.find(
       (f) => f.date === selectedFlexDate && f.crewName === activeUser.name
     );
+    let nextFlexBids;
     if (existing) {
-      setFlexBids((prev) =>
-        prev.map((f) =>
-          f.id === existing.id
-            ? {
-                ...f,
-                periods: [...flexPeriods],
-                seat: flexSeat,
-                notes: flexNotes.trim() || 'Available if flying day shifts',
-              }
-            : f
-        )
+      nextFlexBids = flexBids.map((f) =>
+        f.id === existing.id
+          ? {
+              ...f,
+              periods: [...flexPeriods],
+              seat: flexSeat,
+              notes: flexNotes.trim() || 'Available if flying day shifts',
+            }
+          : f
       );
       notify(`Updated Flex Availability for ${selectedFlexDate}.`);
     } else {
-      setFlexBids((prev) => [
+      nextFlexBids = [
         {
           id: `flex-${Date.now()}`,
           date: selectedFlexDate,
@@ -948,15 +902,19 @@ export default function App() {
           seat: flexSeat,
           notes: flexNotes.trim() || 'Available if flying day shifts',
         },
-        ...prev,
-      ]);
+        ...flexBids,
+      ];
       notify(`Submitted Flex Availability for ${selectedFlexDate}.`);
     }
+    setFlexBids(nextFlexBids);
+    syncToCloud({ flexBids: nextFlexBids });
     setFlexNotes('');
   };
 
   const handleWithdrawFlex = (flexId) => {
-    setFlexBids((prev) => prev.filter((f) => f.id !== flexId));
+    const nextFlexBids = flexBids.filter((f) => f.id !== flexId);
+    setFlexBids(nextFlexBids);
+    syncToCloud({ flexBids: nextFlexBids });
     notify('Withdrew Flex Availability offer.');
   };
 
@@ -1018,11 +976,22 @@ export default function App() {
         });
     });
 
-    setPeriods((prev) => [...prev, ...created].sort((a, b) => a.id.localeCompare(b.id)));
-    if (importedReqs.length) setRequests((prev) => [...importedReqs, ...prev]);
-    if (consumedFlexIds.size) {
-      setFlexBids((prev) => prev.filter((f) => !consumedFlexIds.has(f.id)));
-    }
+    const nextPeriods = [...periods, ...created].sort((a, b) => a.id.localeCompare(b.id));
+    const nextRequests = importedReqs.length ? [...importedReqs, ...requests] : requests;
+    const nextFlexBids = consumedFlexIds.size
+      ? flexBids.filter((f) => !consumedFlexIds.has(f.id))
+      : flexBids;
+
+    setPeriods(nextPeriods);
+    if (importedReqs.length) setRequests(nextRequests);
+    if (consumedFlexIds.size) setFlexBids(nextFlexBids);
+
+    syncToCloud({
+      periods: nextPeriods,
+      requests: nextRequests,
+      flexBids: nextFlexBids,
+    });
+
     return { createdCount: created.length, importedCount: importedReqs.length };
   };
 
@@ -1064,26 +1033,26 @@ export default function App() {
 
   // Approvals, Locking & Cancelling
   const handleApproveBid = (req, lockPeriod = false) => {
-    setPeriods((prev) =>
-      prev.map((p) =>
-        p.id === req.periodId
-          ? {
-              ...p,
-              assignedCrew: { ...p.assignedCrew, [req.seat]: req.crewName },
-              status: lockPeriod ? 'LOCKED' : p.status,
-            }
-          : p
-      )
+    const nextPeriods = periods.map((p) =>
+      p.id === req.periodId
+        ? {
+            ...p,
+            assignedCrew: { ...p.assignedCrew, [req.seat]: req.crewName },
+            status: lockPeriod ? 'LOCKED' : p.status,
+          }
+        : p
     );
-    setRequests((prev) =>
-      prev.map((r) => {
-        if (r.id === req.id) return { ...r, status: 'APPROVED' };
-        if (r.periodId === req.periodId && r.seat === req.seat && r.status === 'PENDING') {
-          return { ...r, status: 'DECLINED' };
-        }
-        return r;
-      })
-    );
+    const nextRequests = requests.map((r) => {
+      if (r.id === req.id) return { ...r, status: 'APPROVED' };
+      if (r.periodId === req.periodId && r.seat === req.seat && r.status === 'PENDING') {
+        return { ...r, status: 'DECLINED' };
+      }
+      return r;
+    });
+    setPeriods(nextPeriods);
+    setRequests(nextRequests);
+    syncToCloud({ periods: nextPeriods, requests: nextRequests });
+
     const st = readinessMap[req.crewName];
     if (st && !st.isGo) {
       notify(`Approved ${req.crewName} with NO-GO override (${st.reasons.join(', ')}).`, 'error');
@@ -1097,11 +1066,11 @@ export default function App() {
   };
 
   const handleToggleLock = (periodId) => {
-    setPeriods((prev) =>
-      prev.map((p) =>
-        p.id === periodId ? { ...p, status: p.status === 'LOCKED' ? 'OPEN' : 'LOCKED' } : p
-      )
+    const nextPeriods = periods.map((p) =>
+      p.id === periodId ? { ...p, status: p.status === 'LOCKED' ? 'OPEN' : 'LOCKED' } : p
     );
+    setPeriods(nextPeriods);
+    syncToCloud({ periods: nextPeriods });
   };
 
   const handleConfirmCancel = (e) => {
@@ -1109,39 +1078,38 @@ export default function App() {
     if (!cancelPeriodId) return;
     const reasonText =
       cancelReason === 'Other' ? cancelCustom.trim() || 'Other' : cancelReason;
-    setPeriods((prev) =>
-      prev.map((p) =>
-        p.id === cancelPeriodId
-          ? {
-              ...p,
-              status: 'CANCELLED',
-              cancelReason: reasonText,
-              executedHours: 0,
-              executionState: 'CANCELLED',
-            }
-          : p
-      )
+    const nextPeriods = periods.map((p) =>
+      p.id === cancelPeriodId
+        ? {
+            ...p,
+            status: 'CANCELLED',
+            cancelReason: reasonText,
+            executedHours: 0,
+            executionState: 'CANCELLED',
+          }
+        : p
     );
-    setRequests((prev) =>
-      prev.map((r) =>
-        r.periodId === cancelPeriodId && r.status === 'PENDING'
-          ? { ...r, status: 'DECLINED' }
-          : r
-      )
+    const nextRequests = requests.map((r) =>
+      r.periodId === cancelPeriodId && r.status === 'PENDING'
+        ? { ...r, status: 'DECLINED' }
+        : r
     );
+    setPeriods(nextPeriods);
+    setRequests(nextRequests);
+    syncToCloud({ periods: nextPeriods, requests: nextRequests });
     setCancelPeriodId(null);
     setCancelCustom('');
     notify(`Period cancelled / turned OFF (${reasonText}).`);
   };
 
   const handleRestorePeriod = (periodId) => {
-    setPeriods((prev) =>
-      prev.map((p) =>
-        p.id === periodId
-          ? { ...p, status: 'OPEN', cancelReason: '', executionState: 'SCHEDULED' }
-          : p
-      )
+    const nextPeriods = periods.map((p) =>
+      p.id === periodId
+        ? { ...p, status: 'OPEN', cancelReason: '', executionState: 'SCHEDULED' }
+        : p
     );
+    setPeriods(nextPeriods);
+    syncToCloud({ periods: nextPeriods });
     notify('Period restored to OPEN.');
   };
 
@@ -1308,14 +1276,14 @@ export default function App() {
   };
 
   const handlePurgeExecution = () => {
-    setPeriods((prev) =>
-      prev.map((p) => ({
-        ...p,
-        executedHours: 0,
-        executionState: p.status === 'CANCELLED' ? 'CANCELLED' : 'SCHEDULED',
-      }))
-    );
-    notify('Purged execution hours from active session memory.');
+    const nextPeriods = periods.map((p) => ({
+      ...p,
+      executedHours: 0,
+      executionState: p.status === 'CANCELLED' ? 'CANCELLED' : 'SCHEDULED',
+    }));
+    setPeriods(nextPeriods);
+    syncToCloud({ periods: nextPeriods });
+    notify('Purged execution hours from cloud state.');
   };
 
   // Roster Add / Update / Remove
@@ -1327,22 +1295,22 @@ export default function App() {
       notify(`${cleaned} is already on the roster.`, 'error');
       return;
     }
-    setRoster((prev) =>
-      [
-        ...prev,
-        {
-          id: `u-${Date.now()}`,
-          name: cleaned,
-          roleTier: newCrewRole,
-          niReadDate: '',
-          qtrReadDate: '',
-          exp7120: '2027-06-30',
-          semiCertDue: '2027-03-31',
-          exp2992: '2027-06-30',
-          expAlse: '2027-06-30',
-        },
-      ].sort((a, b) => a.name.localeCompare(b.name))
-    );
+    const nextRoster = [
+      ...roster,
+      {
+        id: `u-${Date.now()}`,
+        name: cleaned,
+        roleTier: newCrewRole,
+        niReadDate: '',
+        qtrReadDate: '',
+        exp7120: '2027-06-30',
+        semiCertDue: '2027-03-31',
+        exp2992: '2027-06-30',
+        expAlse: '2027-06-30',
+      },
+    ].sort((a, b) => a.name.localeCompare(b.name));
+    setRoster(nextRoster);
+    syncToCloud({ roster: nextRoster });
     setNewCrewName('');
     notify(`Added ${cleaned} (${newCrewRole}) to roster.`);
   };
@@ -1387,6 +1355,22 @@ export default function App() {
                   <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     <Icons.Shield className="w-3 h-3" /> OPSEC Sanitized • No CUI / No Links
                   </span>
+                  <span
+                    className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                      syncStatus === 'synced'
+                        ? 'bg-sky-500/20 text-sky-300 border-sky-500/30'
+                        : syncStatus === 'offline'
+                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                    }`}
+                  >
+                    <Icons.Cloud className="w-3 h-3" />
+                    {syncStatus === 'synced'
+                      ? 'Cloud Synced'
+                      : syncStatus === 'offline'
+                      ? 'Sync Offline'
+                      : 'Connecting...'}
+                  </span>
                   <span className="text-[11px] font-mono text-slate-400">
                     {periods.filter((p) => p.status === 'OPEN').length} Open •{' '}
                     {requests.filter((r) => r.status === 'PENDING').length} Bids • {noGoCount}{' '}
@@ -1394,7 +1378,7 @@ export default function App() {
                   </span>
                 </div>
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-white mt-0.5">
-                  Flight Period Availability & Ops Scheduler (v2 Benchmark)
+                  Flight Period Availability & Ops Scheduler (v2)
                 </h1>
               </div>
             </div>
@@ -1552,7 +1536,6 @@ export default function App() {
         {/* =================================================================== */}
         {activeTab === 'calendar' && (
           <div className="space-y-5">
-            {/* Active User GO / NO-GO Readiness Banner */}
             {!activeReadiness?.isGo ? (
               <div className="bg-rose-950 text-white rounded-2xl p-4 sm:p-5 border border-rose-700 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
@@ -1601,7 +1584,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Month Switcher & Legend */}
             <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 <button
@@ -1637,7 +1619,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Monthly Grid */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="grid grid-cols-7 bg-slate-900 text-slate-200 text-xs font-bold uppercase text-center py-2.5">
                 <div>Sun</div>
@@ -1835,7 +1816,10 @@ export default function App() {
                     <input
                       type="date"
                       value={quarterStartDate}
-                      onChange={(e) => setQuarterStartDate(e.target.value)}
+                      onChange={(e) => {
+                        setQuarterStartDate(e.target.value);
+                        syncToCloud({ quarterStartDate: e.target.value });
+                      }}
                       className="bg-slate-950 border border-slate-600 rounded px-2 py-0.5 font-mono text-white"
                     />
                   ) : (
@@ -1845,7 +1829,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* AIRF File List + Post New Notice */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -1941,1360 +1924,3 @@ export default function App() {
                       Publish New AIRF Notice
                     </button>
                   </form>
-                ) : (
-                  <p className="mt-3 text-xs text-slate-500">
-                    Only Approvers and Scheduler Admins can post new AIRF notices or modify
-                    currency expiration dates.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Currency & Reading Matrix */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-black text-slate-900">
-                  Crew Currency & Reading Matrix (Ref Date: {TODAY_DATE})
-                </h3>
-                <div className="flex gap-1.5 text-xs font-bold">
-                  <button
-                    onClick={() => setAirfFilter('ALL')}
-                    className={`px-3 py-1 rounded-lg border ${
-                      airfFilter === 'ALL' ? 'bg-slate-900 text-white' : 'bg-white text-slate-700'
-                    }`}
-                  >
-                    All ({roster.length})
-                  </button>
-                  <button
-                    onClick={() => setAirfFilter('NOGO')}
-                    className={`px-3 py-1 rounded-lg border ${
-                      airfFilter === 'NOGO' ? 'bg-rose-600 text-white' : 'bg-white text-rose-700'
-                    }`}
-                  >
-                    NO-GO ({noGoCount})
-                  </button>
-                  <button
-                    onClick={() => setAirfFilter('GO')}
-                    className={`px-3 py-1 rounded-lg border ${
-                      airfFilter === 'GO'
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-white text-emerald-700'
-                    }`}
-                  >
-                    GO ({roster.length - noGoCount})
-                  </button>
-                </div>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse border border-slate-300 text-xs">
-                  <thead>
-                    <tr className="bg-slate-900 text-white uppercase font-extrabold">
-                      <th className="border border-slate-700 px-3 py-2 text-left">Crew Member</th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">Status</th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">
-                        New Info (N.I.) Read
-                      </th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">
-                        Quarterly Read (&le;14d)
-                      </th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">7120 Expires</th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">1st Semi Cert</th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">2992 Expires</th>
-                      <th className="border border-slate-700 px-2 py-2 text-center">ALSE Expires</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {roster
-                      .filter((m) => {
-                        const st = readinessMap[m.name];
-                        if (airfFilter === 'NOGO') return !st.isGo;
-                        if (airfFilter === 'GO') return st.isGo;
-                        return true;
-                      })
-                      .map((m) => {
-                        const st = readinessMap[m.name];
-                        const isSelf = m.name === activeUser.name;
-                        const canEditNi = canApprove || isSelf;
-
-                        return (
-                          <tr key={m.id} className={!st.isGo ? 'bg-rose-50/30' : ''}>
-                            <td className="border border-slate-300 px-3 py-2">
-                              <div className="font-black text-slate-900">
-                                {m.name}{' '}
-                                {isSelf && (
-                                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-600 text-white">
-                                    YOU
-                                  </span>
-                                )}
-                              </div>
-                              {!st.isGo && (
-                                <div className="text-[10px] font-bold text-rose-700">
-                                  {st.reasons.join(' • ')}
-                                </div>
-                              )}
-                            </td>
-                            <td className="border border-slate-300 px-2 py-2 text-center">
-                              <span
-                                className={`px-2 py-0.5 rounded text-[10px] font-black ${
-                                  st.isGo
-                                    ? 'bg-emerald-600 text-white'
-                                    : 'bg-rose-600 text-white'
-                                }`}
-                              >
-                                {st.statusLabel}
-                              </span>
-                            </td>
-                            <td
-                              className={`border border-slate-300 px-2 py-2 text-center ${
-                                !st.niValid ? 'bg-rose-100' : ''
-                              }`}
-                            >
-                              {canEditNi ? (
-                                <div className="flex flex-col items-center gap-1">
-                                  <input
-                                    type="date"
-                                    value={m.niReadDate}
-                                    onChange={(e) => handleAcknowledgeNi(m.id, e.target.value)}
-                                    className="border border-slate-300 rounded px-1.5 py-0.5 font-mono text-xs bg-white"
-                                  />
-                                  {!st.niValid && (
-                                    <button
-                                      onClick={() => handleAcknowledgeNi(m.id, TODAY_DATE)}
-                                      className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-600 text-white"
-                                    >
-                                      Mark Read Today
-                                    </button>
-                                  )}
-                                </div>
-                              ) : (
-                                <span className="font-mono font-bold">
-                                  {m.niReadDate || 'UNREAD'}
-                                </span>
-                              )}
-                            </td>
-                            {[
-                              { key: 'qtrReadDate', valid: st.qtrValid },
-                              { key: 'exp7120', valid: st.valid7120 },
-                              { key: 'semiCertDue', valid: st.validSemi, isText: true },
-                              { key: 'exp2992', valid: st.valid2992 },
-                              { key: 'expAlse', valid: st.validAlse },
-                            ].map((col) => (
-                              <td
-                                key={col.key}
-                                className={`border border-slate-300 px-2 py-2 text-center ${
-                                  !col.valid ? 'bg-rose-100' : ''
-                                }`}
-                              >
-                                {canApprove ? (
-                                  <input
-                                    type={col.isText ? 'text' : 'date'}
-                                    value={m[col.key]}
-                                    onChange={(e) =>
-                                      handleCurrencyChange(m.id, col.key, e.target.value)
-                                    }
-                                    className="w-28 border border-slate-300 rounded px-1.5 py-0.5 font-mono text-xs bg-white text-center"
-                                  />
-                                ) : (
-                                  <span
-                                    className={`font-mono font-bold ${
-                                      !col.valid ? 'text-rose-800' : 'text-slate-800'
-                                    }`}
-                                  >
-                                    {m[col.key] || 'MISSING'}
-                                  </span>
-                                )}
-                              </td>
-                            ))}
-                          </tr>
-                        );
-                      })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* =================================================================== */}
-        {/* TAB 3: SHELL BUILDER (SCHEDULER ADMIN ONLY)                         */}
-        {/* =================================================================== */}
-        {activeTab === 'builder' && isSchedulerAdmin && (
-          <div className="space-y-6">
-            {/* Flex Day Demand Panel */}
-            {unscheduledFlexSummary.length > 0 && (
-              <div className="bg-indigo-950 text-white rounded-2xl p-5 border border-indigo-800 shadow-md">
-                <h3 className="text-base font-black text-indigo-200">
-                  Flex Day Demand (Unscheduled Tuesday–Friday Crew Offers)
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-                  {unscheduledFlexSummary.map((fd) => (
-                    <div
-                      key={fd.dateStr}
-                      className="bg-indigo-900/70 border border-indigo-700 rounded-xl p-4 flex flex-col justify-between gap-3"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="font-black text-base">{fd.label}</span>
-                          <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950">
-                            {fd.bids.length} Crew Available
-                          </span>
-                        </div>
-                        <div className="mt-2 space-y-1 text-xs">
-                          {fd.bids.map((b) => (
-                            <div key={b.id} className="text-indigo-100">
-                              • <strong>{b.crewName}</strong> ({b.seat}) — Periods{' '}
-                              {b.periods.join(', ')}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => handlePromoteFlexDay(fd)}
-                        className="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs"
-                      >
-                        Promote Day to Active Shell & Import Bids
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div>
-                    <h2 className="text-xl font-black text-slate-900">
-                      Operations Schedule Shell Builder
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Select dates, lines, airframe types, and periods to publish open slots.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => {
-                        if (!sigName) setSigName(activeUser.name);
-                        setExportHorizon('1M');
-                        setExportStartIdx(monthIdx);
-                        setExportModalOpen(true);
-                      }}
-                      className="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-black"
-                    >
-                      Output Calendar for Email / Approval
-                    </button>
-                    <button
-                      onClick={() => {
-                        if (!sigName) setSigName(activeUser.name);
-                        setExportHorizon('3M');
-                        setExportStartIdx(monthIdx);
-                        setExportModalOpen(true);
-                      }}
-                      className="px-3 py-2 rounded-xl bg-indigo-700 text-white text-xs font-black"
-                    >
-                      Quarterly Calendar (3 Mos)
-                    </button>
-                    <button
-                      onClick={() => handleExportExcel('3M')}
-                      className="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-black"
-                    >
-                      Export Quarterly Excel (.xls)
-                    </button>
-                  </div>
-                </div>
-
-                {/* Step 1: Select Dates */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold">Step 1: Select Dates</span>
-                      <div className="inline-flex items-center gap-1 bg-slate-100 rounded-lg p-1 border border-slate-200">
-                        <button
-                          onClick={() => setMonthIdx((i) => Math.max(0, i - 1))}
-                          disabled={monthIdx === 0}
-                          className="p-1 disabled:opacity-40"
-                        >
-                          <Icons.ChevronLeft className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="text-xs font-black px-2">{monthGrid.monthLabel}</span>
-                        <button
-                          onClick={() =>
-                            setMonthIdx((i) => Math.min(ALLOWED_MONTHS.length - 1, i + 1))
-                          }
-                          disabled={monthIdx === ALLOWED_MONTHS.length - 1}
-                          className="p-1 disabled:opacity-40"
-                        >
-                          <Icons.ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setBuilderDates([])}
-                      className="text-xs font-bold text-rose-600"
-                    >
-                      Clear ({builderDates.length})
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-7 gap-1.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((w) => (
-                      <div key={w} className="text-center text-[11px] font-bold text-slate-400">
-                        {w}
-                      </div>
-                    ))}
-                    {Array.from({ length: monthGrid.startOffset }).map((_, i) => (
-                      <div key={`be-${i}`} />
-                    ))}
-                    {monthGrid.days.map((d) => {
-                      const sel = builderDates.includes(d.dateStr);
-                      return (
-                        <button
-                          key={d.dateStr}
-                          onClick={() =>
-                            setBuilderDates((prev) =>
-                              prev.includes(d.dateStr)
-                                ? prev.filter((x) => x !== d.dateStr)
-                                : [...prev, d.dateStr].sort()
-                            )
-                          }
-                          className={`py-2 rounded-lg text-xs font-bold border ${
-                            sel
-                              ? 'bg-emerald-600 text-white border-emerald-600'
-                              : 'bg-white text-slate-800 border-slate-200'
-                          }`}
-                        >
-                          {d.day}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Step 2: Lines & Airframe Type */}
-                <div>
-                  <div className="text-sm font-bold mb-2">
-                    Step 2: Configure Lines & Airframe Type
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {builderLines.map((line, idx) => (
-                      <div
-                        key={line.code}
-                        className={`p-3 rounded-xl border ${
-                          line.enabled
-                            ? 'bg-emerald-50/50 border-emerald-400'
-                            : 'bg-slate-50 border-slate-200 opacity-60'
-                        }`}
-                      >
-                        <label className="flex items-center gap-2 font-black text-sm cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={line.enabled}
-                            onChange={(e) =>
-                              setBuilderLines((prev) =>
-                                prev.map((l, i) =>
-                                  i === idx ? { ...l, enabled: e.target.checked } : l
-                                )
-                              )
-                            }
-                            className="w-4 h-4 accent-emerald-600"
-                          />
-                          <span>{line.label}</span>
-                        </label>
-                        <select
-                          disabled={!line.enabled}
-                          value={line.airframeType}
-                          onChange={(e) =>
-                            setBuilderLines((prev) =>
-                              prev.map((l, i) =>
-                                i === idx ? { ...l, airframeType: e.target.value } : l
-                              )
-                            )
-                          }
-                          className="mt-2 w-full text-xs font-bold bg-white border border-slate-300 rounded-lg px-2 py-1.5"
-                        >
-                          <option value="Type 1">Type 1</option>
-                          <option value="Type 2">Type 2</option>
-                        </select>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Step 3: Periods */}
-                <div>
-                  <div className="text-sm font-bold mb-2">Step 3: Select Periods</div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {PERIOD_BUCKETS.map((pb) => {
-                      const active = builderPeriodNums.includes(pb.num);
-                      return (
-                        <button
-                          key={pb.num}
-                          onClick={() =>
-                            setBuilderPeriodNums((prev) =>
-                              prev.includes(pb.num)
-                                ? prev.filter((x) => x !== pb.num)
-                                : [...prev, pb.num].sort()
-                            )
-                          }
-                          className={`p-3 rounded-xl border text-left ${
-                            active
-                              ? 'bg-slate-900 text-white border-slate-900'
-                              : 'bg-white text-slate-700 border-slate-200'
-                          }`}
-                        >
-                          <div className="text-xs font-black">{pb.label}</div>
-                          <div className="text-[11px] font-mono opacity-80">{pb.windowTag}</div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Live Preview Card */}
-              <div className="lg:col-span-4 space-y-5">
-                <div className="bg-slate-950 text-white rounded-2xl p-6 border border-slate-800 shadow-lg space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-black text-emerald-400">Live Shell Preview</h3>
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
-                      Admin Only
-                    </span>
-                  </div>
-
-                  <div className="space-y-2 text-xs border-t border-slate-800 pt-3">
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">New Shell Periods:</span>
-                      <span className="font-black text-emerald-400">
-                        {shellStats.newPeriods} periods ({shellStats.newHours.toFixed(1)} hrs)
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">
-                        Current {monthGrid.monthLabel} Scheduled:
-                      </span>
-                      <span className="font-mono font-bold">
-                        {shellStats.existingActive} periods ({shellStats.existingHours.toFixed(1)}{' '}
-                        hrs)
-                      </span>
-                    </div>
-                    <div className="flex justify-between pt-2 border-t border-slate-800 text-sm">
-                      <span className="text-amber-300 font-bold">Projected Month Total:</span>
-                      <span className="font-mono font-black text-amber-300">
-                        {shellStats.projectedPeriods} periods ({shellStats.projectedHours.toFixed(1)}{' '}
-                        hrs)
-                      </span>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={handlePublishShell}
-                    className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-md"
-                  >
-                    Publish Open Shell to Calendar
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* =================================================================== */}
-        {/* TAB 4: APPROVAL & LOCK (APPROVER & SCHEDULER ADMIN)                 */}
-        {/* =================================================================== */}
-        {activeTab === 'approvals' && canApprove && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-              <h2 className="text-lg font-black text-slate-900">
-                Ops Bid Approval, Period Lock & Cancellation Control
-              </h2>
-              <p className="text-xs text-slate-500">
-                Approve individual seats (keeping other seats open), Approve & Lock the entire
-                period, or Cancel / Turn Off a period.
-              </p>
-            </div>
-
-            {periods.map((p) => {
-              const pReqs = requests.filter((r) => r.periodId === p.id && r.status === 'PENDING');
-              const isLocked = p.status === 'LOCKED';
-              const isCancelled = p.status === 'CANCELLED';
-
-              return (
-                <div
-                  key={p.id}
-                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
-                >
-                  <div
-                    className={`px-5 py-3 flex flex-wrap items-center justify-between gap-2 ${
-                      isCancelled
-                        ? 'bg-rose-950 text-white'
-                        : isLocked
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-50 text-slate-900 border-b border-slate-200'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-black">
-                      <span className="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-xs">
-                        {p.date}
-                      </span>
-                      <span>
-                        {p.periodCode} • {p.lineLabel} ({p.airframeCategory}) • {p.periodLabel} (
-                        {p.windowTag})
-                      </span>
-                      {isCancelled && (
-                        <span className="px-2 py-0.5 rounded bg-rose-600 text-white text-xs">
-                          CANCELLED: {p.cancelReason}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex gap-2">
-                      {isCancelled ? (
-                        <button
-                          onClick={() => handleRestorePeriod(p.id)}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black"
-                        >
-                          Restore Period
-                        </button>
-                      ) : (
-                        <>
-                          <button
-                            onClick={() => handleToggleLock(p.id)}
-                            className="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-black"
-                          >
-                            {isLocked ? 'Reopen Period' : 'Lock Period'}
-                          </button>
-                          <button
-                            onClick={() => setCancelPeriodId(p.id)}
-                            className="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold"
-                          >
-                            Cancel / Turn Off Period
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {!isCancelled && (
-                    <div className="p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
-                      {SEAT_KEYS.map((seat) => {
-                        const assigned = p.assignedCrew[seat];
-                        const bids = pReqs.filter((r) => r.seat === seat);
-                        return (
-                          <div
-                            key={seat}
-                            className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2"
-                          >
-                            <div className="flex justify-between text-xs font-black">
-                              <span>{seat}</span>
-                              <span className="text-slate-500">{bids.length} bid(s)</span>
-                            </div>
-                            {assigned ? (
-                              <div className="text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200 flex items-center justify-between">
-                                <span>✓ {assigned}</span>
-                                <button
-                                  onClick={() =>
-                                    setPeriods((prev) =>
-                                      prev.map((x) =>
-                                        x.id === p.id
-                                          ? {
-                                              ...x,
-                                              assignedCrew: { ...x.assignedCrew, [seat]: null },
-                                            }
-                                          : x
-                                      )
-                                    )
-                                  }
-                                  className="text-[10px] text-rose-600 underline"
-                                >
-                                  Clear
-                                </button>
-                              </div>
-                            ) : bids.length === 0 ? (
-                              <div className="text-[11px] text-slate-400 italic">Open</div>
-                            ) : (
-                              bids.map((b) => {
-                                const bSt = readinessMap[b.crewName];
-                                return (
-                                  <div
-                                    key={b.id}
-                                    className="bg-white p-2 rounded-lg border border-amber-200 text-xs space-y-1.5"
-                                  >
-                                    <div className="flex items-center justify-between">
-                                      <span className="font-black">{b.crewName}</span>
-                                      {bSt && (
-                                        <span
-                                          className={`text-[9px] font-black px-1.5 py-0.2 rounded ${
-                                            bSt.isGo
-                                              ? 'bg-emerald-600 text-white'
-                                              : 'bg-rose-600 text-white'
-                                          }`}
-                                        >
-                                          {bSt.statusLabel}
-                                        </span>
-                                      )}
-                                    </div>
-                                    <div className="text-[11px] text-slate-600">"{b.notes}"</div>
-                                    <div className="flex flex-col gap-1">
-                                      <button
-                                        onClick={() => handleApproveBid(b, false)}
-                                        className="w-full py-1 rounded bg-emerald-600 text-white text-[11px] font-bold"
-                                      >
-                                        Approve Seat
-                                      </button>
-                                      <button
-                                        onClick={() => handleApproveBid(b, true)}
-                                        className="w-full py-1 rounded bg-slate-900 text-amber-300 text-[11px] font-bold"
-                                      >
-                                        Approve & Lock Period
-                                      </button>
-                                    </div>
-                                  </div>
-                                );
-                              })
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* =================================================================== */}
-        {/* TAB 5: EXECUTION & LOCAL METRICS                                    */}
-        {/* =================================================================== */}
-        {activeTab === 'execution' && canApprove && (
-          <div className="space-y-6">
-            <div className="bg-slate-950 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-black">
-                  Post-Flight Execution & Offline Local Metrics
-                </h2>
-                <p className="text-xs text-slate-300">
-                  Export execution CSV for local records and purge hours from cloud browser state.
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={handleDownloadExecutionCsv}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black"
-                >
-                  Export Local CSV & Archive
-                </button>
-                <button
-                  onClick={handlePurgeExecution}
-                  className="px-4 py-2 rounded-xl bg-rose-800 text-white text-xs font-bold"
-                >
-                  Purge Cloud Logs
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
-                <div className="text-xs font-bold text-slate-500">Scheduled vs. Executed Hours</div>
-                <div className="text-2xl font-black mt-1">
-                  {execMetrics.execHrs.toFixed(1)} / {execMetrics.schedHrs.toFixed(1)} hrs
-                </div>
-              </div>
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
-                <div className="text-xs font-bold text-slate-500">Executed Periods</div>
-                <div className="text-2xl font-black text-emerald-700 mt-1">
-                  {execMetrics.execCount} / {periods.length}
-                </div>
-              </div>
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
-                <div className="text-xs font-bold text-slate-500">Cancelled Periods</div>
-                <div className="text-2xl font-black text-rose-600 mt-1">
-                  {execMetrics.cancelCount}
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
-                <h3 className="text-sm font-black mb-3">Period Execution Log</h3>
-                <table className="w-full border-collapse border border-slate-200 text-xs">
-                  <thead>
-                    <tr className="bg-slate-100 font-extrabold">
-                      <th className="border border-slate-200 p-2 text-left">Period</th>
-                      <th className="border border-slate-200 p-2">State</th>
-                      <th className="border border-slate-200 p-2">Exec Hrs</th>
-                      <th className="border border-slate-200 p-2">Reason</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {periods.map((p) => (
-                      <tr key={p.id}>
-                        <td className="border border-slate-200 p-2 font-bold">
-                          {p.date} • {p.periodCode}
-                        </td>
-                        <td className="border border-slate-200 p-2 text-center">
-                          <select
-                            value={p.executionState}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setPeriods((prev) =>
-                                prev.map((x) =>
-                                  x.id === p.id
-                                    ? {
-                                        ...x,
-                                        executionState: val,
-                                        status: val === 'CANCELLED' ? 'CANCELLED' : x.status,
-                                        executedHours: val === 'EXECUTED' ? 2.0 : 0,
-                                      }
-                                    : x
-                                )
-                              );
-                            }}
-                            className="border border-slate-300 rounded px-2 py-1 text-xs font-bold"
-                          >
-                            <option value="SCHEDULED">Scheduled</option>
-                            <option value="EXECUTED">Executed</option>
-                            <option value="CANCELLED">Cancelled</option>
-                          </select>
-                        </td>
-                        <td className="border border-slate-200 p-2 text-center">
-                          <input
-                            type="number"
-                            step="0.1"
-                            disabled={p.executionState !== 'EXECUTED'}
-                            value={p.executedHours}
-                            onChange={(e) =>
-                              setPeriods((prev) =>
-                                prev.map((x) =>
-                                  x.id === p.id
-                                    ? { ...x, executedHours: parseFloat(e.target.value) || 0 }
-                                    : x
-                                )
-                              )
-                            }
-                            className="w-16 border border-slate-300 rounded px-1.5 py-1 text-center font-mono"
-                          />
-                        </td>
-                        <td className="border border-slate-200 p-2 text-center">
-                          {p.cancelReason || '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5">
-                <h3 className="text-sm font-black mb-3">Individual Crew Totals</h3>
-                <table className="w-full border-collapse border border-slate-200 text-xs">
-                  <thead>
-                    <tr className="bg-slate-100 font-extrabold">
-                      <th className="border border-slate-200 p-2 text-left">Crew</th>
-                      <th className="border border-slate-200 p-2">Periods</th>
-                      <th className="border border-slate-200 p-2">Hours</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {execMetrics.crewList.map((c) => (
-                      <tr key={c.name}>
-                        <td className="border border-slate-200 p-2 font-bold">{c.name}</td>
-                        <td className="border border-slate-200 p-2 text-center font-bold">
-                          {c.periods}
-                        </td>
-                        <td className="border border-slate-200 p-2 text-center font-mono">
-                          {c.hours.toFixed(1)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* =================================================================== */}
-        {/* TAB 6: ROSTER & ROLES (SCHEDULER ADMIN ONLY)                        */}
-        {/* =================================================================== */}
-        {activeTab === 'roster' && isSchedulerAdmin && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm h-fit">
-              <h2 className="text-lg font-black mb-2">Add Crew Member</h2>
-              <form onSubmit={handleAddRoster} className="space-y-3 text-xs">
-                <div>
-                  <label className="font-bold block mb-1">
-                    Sanitized Name (Last Name, First Initial)
-                  </label>
-                  <input
-                    type="text"
-                    value={newCrewName}
-                    onChange={(e) => setNewCrewName(e.target.value)}
-                    placeholder="e.g., Smith, J"
-                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold block mb-1">Access Tier</label>
-                  <select
-                    value={newCrewRole}
-                    onChange={(e) => setNewCrewRole(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"
-                  >
-                    <option value="Crew">Crew</option>
-                    <option value="Approver">Approver</option>
-                    <option value="Scheduler Admin">Scheduler Admin</option>
-                  </select>
-                </div>
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs"
-                >
-                  Add to Roster
-                </button>
-              </form>
-            </div>
-
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <h3 className="text-base font-black mb-3">Active Roster ({roster.length})</h3>
-              <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl max-h-[480px] overflow-y-auto">
-                {roster.map((m) => (
-                  <div key={m.id} className="px-4 py-2.5 flex items-center justify-between text-xs">
-                    <span className="font-black">{m.name}</span>
-                    <div className="flex items-center gap-2">
-                      <select
-                        value={m.roleTier}
-                        onChange={(e) =>
-                          setRoster((prev) =>
-                            prev.map((x) =>
-                              x.id === m.id ? { ...x, roleTier: e.target.value } : x
-                            )
-                          )
-                        }
-                        className="border border-slate-300 rounded-lg px-2 py-1 font-bold"
-                      >
-                        <option value="Crew">Crew</option>
-                        <option value="Approver">Approver</option>
-                        <option value="Scheduler Admin">Scheduler Admin</option>
-                      </select>
-                      {m.name !== activeUser.name && (
-                        <button
-                          onClick={() =>
-                            setRoster((prev) => prev.filter((x) => x.id !== m.id))
-                          }
-                          className="text-rose-600 font-bold px-2"
-                        >
-                          Remove
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </main>
-
-      {/* ===================================================================== */}
-      {/* MODAL 1: SCHEDULED PERIOD SEAT BID                                    */}
-      {/* ===================================================================== */}
-      {selectedPeriod && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4 no-print">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden">
-            <div className="bg-slate-950 text-white px-5 py-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-black">
-                  {selectedPeriod.date} • {selectedPeriod.periodCode} ({selectedPeriod.lineLabel})
-                </h3>
-                <p className="text-xs text-slate-300">
-                  {selectedPeriod.periodLabel} ({selectedPeriod.windowTag}) •{' '}
-                  {selectedPeriod.airframeCategory} • Status: {selectedPeriod.status}
-                </p>
-              </div>
-              <button
-                onClick={() => setSelectedPeriodId(null)}
-                className="p-1.5 rounded-lg bg-slate-800 text-slate-300"
-              >
-                <Icons.X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
-              <div className="space-y-2">
-                {SEAT_KEYS.map((seat) => {
-                  const assigned = selectedPeriod.assignedCrew[seat];
-                  const pending = requests.filter(
-                    (r) =>
-                      r.periodId === selectedPeriod.id &&
-                      r.seat === seat &&
-                      r.status === 'PENDING'
-                  );
-                  return (
-                    <div
-                      key={seat}
-                      className="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs"
-                    >
-                      <div className="flex justify-between font-black">
-                        <span>{seat}</span>
-                        <span className="text-emerald-700">
-                          {assigned ? `Assigned: ${assigned}` : 'Open Seat'}
-                        </span>
-                      </div>
-                      {pending.map((b) => (
-                        <div
-                          key={b.id}
-                          className="mt-1.5 flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-amber-200"
-                        >
-                          <span>
-                            <strong>{b.crewName}</strong>: "{b.notes}"
-                          </span>
-                          {b.crewName === activeUser.name && (
-                            <button
-                              onClick={() => handleWithdrawBid(b.id)}
-                              className="text-rose-600 font-bold"
-                            >
-                              Withdraw
-                            </button>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {selectedPeriod.status === 'OPEN' && (
-                <form
-                  onSubmit={handleSubmitBid}
-                  className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-3 text-xs"
-                >
-                  <div className="font-black text-emerald-950">
-                    Submit Seat Bid as {activeUser.name} ({activeReadiness?.statusLabel})
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <select
-                      value={bidSeat}
-                      onChange={(e) => setBidSeat(e.target.value)}
-                      className="bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-bold"
-                    >
-                      {SEAT_KEYS.map((s) => (
-                        <option key={s} value={s} disabled={Boolean(selectedPeriod.assignedCrew[s])}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="text"
-                      value={bidNotes}
-                      onChange={(e) => setBidNotes(e.target.value)}
-                      placeholder="Availability note (No CUI)"
-                      className="sm:col-span-2 bg-white border border-slate-300 rounded-lg px-2.5 py-2"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-black"
-                  >
-                    Submit Bid (Period Stays OPEN)
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ===================================================================== */}
-      {/* MODAL 2: UNSCHEDULED TUE-FRI FLEX AVAILABILITY                        */}
-      {/* ===================================================================== */}
-      {selectedFlexDate && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4 no-print">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden">
-            <div className="bg-indigo-950 text-white px-5 py-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-black">
-                  Unscheduled Flex Availability — {selectedFlexDate}
-                </h3>
-                <p className="text-xs text-indigo-200">
-                  Offer availability on unscheduled Tuesday–Friday dates.
-                </p>
-              </div>
-              <button
-                onClick={() => setSelectedFlexDate(null)}
-                className="p-1.5 rounded-lg bg-indigo-900 text-indigo-200"
-              >
-                <Icons.X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 space-y-4">
-              {(flexByDate[selectedFlexDate] || []).map((fb) => (
-                <div
-                  key={fb.id}
-                  className="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between text-xs"
-                >
-                  <span>
-                    <strong>{fb.crewName}</strong> ({fb.seat}) — Periods{' '}
-                    {fb.periods.join(', ')} • "{fb.notes}"
-                  </span>
-                  {fb.crewName === activeUser.name && (
-                    <button
-                      onClick={() => handleWithdrawFlex(fb.id)}
-                      className="text-rose-600 font-bold"
-                    >
-                      Withdraw
-                    </button>
-                  )}
-                </div>
-              ))}
-
-              <form onSubmit={handleSaveFlexBid} className="space-y-3 text-xs">
-                <div className="font-bold">Select Available Periods (1–4):</div>
-                <div className="grid grid-cols-4 gap-2">
-                  {PERIOD_BUCKETS.map((pb) => {
-                    const checked = flexPeriods.includes(pb.num);
-                    return (
-                      <button
-                        type="button"
-                        key={pb.num}
-                        onClick={() =>
-                          setFlexPeriods((prev) =>
-                            prev.includes(pb.num)
-                              ? prev.filter((x) => x !== pb.num)
-                              : [...prev, pb.num].sort()
-                          )
-                        }
-                        className={`py-2 rounded-lg border font-bold ${
-                          checked
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-white text-slate-700 border-slate-300'
-                        }`}
-                      >
-                        P{pb.num} ({pb.windowTag})
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <select
-                    value={flexSeat}
-                    onChange={(e) => setFlexSeat(e.target.value)}
-                    className="border border-slate-300 rounded-lg px-2.5 py-2 font-bold"
-                  >
-                    {SEAT_KEYS.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    value={flexNotes}
-                    onChange={(e) => setFlexNotes(e.target.value)}
-                    placeholder="Availability note"
-                    className="sm:col-span-2 border border-slate-300 rounded-lg px-2.5 py-2"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-black"
-                >
-                  Save Flex Availability Offer
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ===================================================================== */}
-      {/* MODAL 3: CANCEL / TURN OFF PERIOD                                     */}
-      {/* ===================================================================== */}
-      {cancelPeriodId && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4 no-print">
-          <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 p-5 space-y-4">
-            <h3 className="text-base font-black text-rose-700">Cancel / Turn Off Period</h3>
-            <form onSubmit={handleConfirmCancel} className="space-y-3 text-xs">
-              <select
-                value={cancelReason}
-                onChange={(e) => setCancelReason(e.target.value)}
-                className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"
-              >
-                <option value="Weather">Weather</option>
-                <option value="Maintenance">Maintenance</option>
-                <option value="Crew Availability">Crew Availability</option>
-                <option value="Schedule Change">Schedule Change</option>
-                <option value="Other">Other</option>
-              </select>
-              {cancelReason === 'Other' && (
-                <input
-                  type="text"
-                  value={cancelCustom}
-                  onChange={(e) => setCancelCustom(e.target.value)}
-                  placeholder="Enter generic reason"
-                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                />
-              )}
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCancelPeriodId(null)}
-                  className="flex-1 py-2 rounded-xl border border-slate-300 font-bold"
-                >
-                  Close
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 rounded-xl bg-rose-600 text-white font-black"
-                >
-                  Confirm Turn Off
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ===================================================================== */}
-      {/* MODAL 4: OUTPUT CALENDAR FOR EMAIL / QUARTERLY APPROVAL & EXCEL       */}
-      {/* ===================================================================== */}
-      {exportModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 overflow-y-auto print:static print:bg-white print:p-0 print:block">
-          <div className="bg-white rounded-2xl max-w-5xl w-full border border-slate-300 shadow-2xl overflow-hidden my-auto print:shadow-none print:border-none print:max-w-none">
-            {/* Toolbar (Hidden on Print) */}
-            <div className="bg-slate-950 text-white px-5 py-3.5 space-y-3 no-print">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-black">
-                  {exportHorizon === '3M'
-                    ? '3-Month Quarterly Calendar & Command Approval Sheet'
-                    : 'Monthly Flying Calendar & Command Approval Sheet'}
-                </h3>
-                <div className="flex flex-wrap gap-2 text-xs">
-                  <button
-                    onClick={() => handleExportExcel()}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 font-black"
-                  >
-                    Export to Excel (.xls)
-                  </button>
-                  <button
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(buildEmailSummary());
-                      notify('Copied email summary to clipboard.');
-                    }}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-black"
-                  >
-                    Copy Email Summary
-                  </button>
-                  <button
-                    onClick={() =>
-                      window.open(
-                        `mailto:?subject=${encodeURIComponent(
-                          `Flight Schedule Calendar (${exportBundle.rangeLabel})`
-                        )}&body=${encodeURIComponent(buildEmailSummary())}`,
-                        '_blank'
-                      )
-                    }
-                    className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-black"
-                  >
-                    Open in Email Client
-                  </button>
-                  <button
-                    onClick={() => window.print()}
-                    className="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black"
-                  >
-                    Print / Save PDF
-                  </button>
-                  <button
-                    onClick={() => setExportModalOpen(false)}
-                    className="p-1.5 rounded-lg bg-slate-800 text-slate-300"
-                  >
-                    <Icons.X className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Horizon & Quarter Presets */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs">
-                <div className="flex gap-1 bg-slate-900 p-1 rounded-lg">
-                  <button
-                    onClick={() => setExportHorizon('1M')}
-                    className={`px-3 py-1 rounded font-bold ${
-                      exportHorizon === '1M' ? 'bg-emerald-600 text-white' : 'text-slate-300'
-                    }`}
-                  >
-                    1-Month View
-                  </button>
-                  <button
-                    onClick={() => setExportHorizon('3M')}
-                    className={`px-3 py-1 rounded font-bold ${
-                      exportHorizon === '3M' ? 'bg-indigo-600 text-white' : 'text-slate-300'
-                    }`}
-                  >
-                    3-Month Quarterly View
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    onClick={() => {
-                      setExportHorizon('3M');
-                      setExportStartIdx(0);
-                    }}
-                    className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 font-bold"
-                  >
-                    Q1 (Oct–Dec 26)
-                  </button>
-                  <button
-                    onClick={() => {
-                      setExportHorizon('3M');
-                      setExportStartIdx(3);
-                    }}
-                    className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 font-bold"
-                  >
-                    Q2 (Jan–Mar 27)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Printable Approval Sheet */}
-            <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto print:max-h-none print:overflow-visible">
-              <div className="border-b-2 border-slate-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                  <div className="text-[11px] font-mono font-bold uppercase text-slate-500">
-                    OPSEC-SANITIZED FLIGHT SCHEDULE SHELL
-                  </div>
-                  <h2 className="text-2xl font-black text-slate-950">{exportBundle.rangeLabel}</h2>
-                </div>
-                <div className="bg-slate-950 text-white px-4 py-2.5 rounded-xl print:bg-slate-100 print:text-slate-950 print:border-2 print:border-slate-900">
-                  <div className="text-[10px] font-mono uppercase">
-                    Total Flight Hours Scheduled
-                  </div>
-                  <div className="text-xl font-black text-emerald-400 print:text-slate-950">
-                    {exportBundle.totalHours.toFixed(1)} hrs ({exportBundle.totalPeriods} Periods)
-                  </div>
-                </div>
-              </div>
-
-              {/* Mandatory IMAA Statement */}
-              <div className="bg-amber-50 border-2 border-amber-400 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black uppercase text-slate-950 print:border-slate-900">
-                All ground runs and MOCs are IMAA&apos;d during AASF operation hours.
-              </div>
-
-              {/* Calendar Grid(s) */}
-              {exportBundle.months.map((m) => (
-                <div
-                  key={m.prefix}
-                  className="border-2 border-slate-900 rounded-xl overflow-hidden break-inside-avoid"
-                >
-                  <div className="bg-slate-900 text-white px-4 py-2 flex justify-between text-xs font-black print:bg-slate-200 print:text-slate-950">
-                    <span>{m.grid.monthLabel.toUpperCase()}</span>
-                    <span>
-                      {m.periodsCount} Periods • {m.hours.toFixed(1)} hrs
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-7 bg-slate-100 text-[11px] font-extrabold text-center py-1 border-b border-slate-900">
-                    <div>Sun</div>
-                    <div>Mon</div>
-                    <div>Tue</div>
-                    <div>Wed</div>
-                    <div>Thu</div>
-                    <div>Fri</div>
-                    <div>Sat</div>
-                  </div>
-                  <div className="grid grid-cols-7 divide-x divide-y divide-slate-300">
-                    {Array.from({ length: m.grid.startOffset }).map((_, i) => (
-                      <div key={`e-${m.prefix}-${i}`} className="bg-slate-50 min-h-[82px]" />
-                    ))}
-                    {m.grid.days.map((d) => {
-                      const pList = (periodsByDate[d.dateStr] || []).filter(
-                        (p) => p.status !== 'CANCELLED'
-                      );
-                      return (
-                        <div
-                          key={d.dateStr}
-                          className={`min-h-[84px] p-1.5 text-[10px] ${
-                            pList.length ? 'bg-emerald-50/40' : 'bg-white'
-                          }`}
-                        >
-                          <div className="flex justify-between font-black">
-                            <span>{d.day}</span>
-                            {pList.length > 0 && (
-                              <span className="text-emerald-800">{pList.length * 2}h</span>
-                            )}
-                          </div>
-                          {pList.map((p) => (
-                            <div
-                              key={p.id}
-                              className="mt-0.5 px-1 py-0.2 bg-white border border-slate-300 rounded font-bold truncate"
-                            >
-                              {p.lineLabel} ({p.airframeCategory}) P{p.periodNum}
-                            </div>
-                          ))}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-
-              {/* Signature Block */}
-              <div className="border-2 border-slate-900 rounded-xl p-4 space-y-3 break-inside-avoid">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 no-print text-xs">
-                  <input
-                    type="text"
-                    value={sigName}
-                    onChange={(e) => setSigName(e.target.value)}
-                    placeholder="Approving Signature (Last, First Initial)"
-                    className="border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold"
-                  />
-                  <input
-                    type="text"
-                    value={sigTitle}
-                    onChange={(e) => setSigTitle(e.target.value)}
-                    placeholder="Title / Position"
-                    className="border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold"
-                  />
-                  <input
-                    type="date"
-                    value={sigDate}
-                    onChange={(e) => setSigDate(e.target.value)}
-                    className="border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-2">
-                  <div className="sm:col-span-6">
-                    <div className="h-7 border-b-2 border-slate-900 font-mono text-sm font-bold">
-                      {sigName ? `/s/ ${sigName}` : ''}
-                    </div>
-                    <div className="text-[10px] font-bold uppercase text-slate-600 mt-1">
-                      Approving Signature
-                    </div>
-                  </div>
-                  <div className="sm:col-span-4">
-                    <div className="h-7 border-b-2 border-slate-900 text-xs font-bold">
-                      {sigTitle}
-                    </div>
-                    <div className="text-[10px] font-bold uppercase text-slate-600 mt-1">
-                      Title / Position
-                    </div>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <div className="h-7 border-b-2 border-slate-900 font-mono text-xs font-bold">
-                      {sigDate}
-                    </div>
-                    <div className="text-[10px] font-bold uppercase text-slate-600 mt-1">Date</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
