@@ -1,4 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { db } from './firebase.js';
+import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 
 // ============================================================================
 // INLINE SVG ICONS (Zero external library dependencies for reliable rendering)
